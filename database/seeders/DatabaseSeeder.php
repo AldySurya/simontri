@@ -68,5 +68,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(SuratIzinSeeder::class);
     }
 }

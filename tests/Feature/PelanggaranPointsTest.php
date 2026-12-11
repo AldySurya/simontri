@@ -15,9 +15,9 @@ class PelanggaranPointsTest extends TestCase
         $admin = $this->createAdminAccount();
         $santri = Santri::create($this->santriData());
         $tingkatDanPoin = [
-            'ringan' => 1,
-            'sedang' => 2,
-            'berat' => 3,
+            'ringan' => 5,
+            'sedang' => 8,
+            'berat' => 13,
         ];
 
         foreach ($tingkatDanPoin as $tingkat => $poin) {
@@ -26,29 +26,31 @@ class PelanggaranPointsTest extends TestCase
                     'tanggal' => now()->toDateString(),
                     'jenis_pelanggaran' => 'Catatan '.$tingkat,
                     'tingkat' => $tingkat,
+                    'poin' => $poin,
                 ])
                 ->assertRedirect();
 
             $this->assertDatabaseHas('pelanggarans', [
                 'santri_id' => $santri->id,
                 'tingkat' => $tingkat,
+                'poin' => $poin,
             ]);
         }
 
-        $this->assertSame(6, $santri->pelanggarans()->get()->sum('poin'));
+        $this->assertSame(26, $santri->pelanggarans()->get()->sum('poin'));
 
         $adminDetail = $this->withAdminSession($admin)->get(route('admin.santri.show', $santri));
         $adminDetail->assertOk()
-            ->assertSee('6 Poin')
-            ->assertSee('Berat • 3 poin');
+            ->assertSee('26 Poin')
+            ->assertSee('Berat • -13 poin');
 
         $waliDashboard = $this->withSession(['wali_santri_id' => $santri->id])->get(route('wali.dashboard'));
         $waliDashboard->assertOk()
-            ->assertSee('6 poin terakumulasi')
-            ->assertSee('Sedang • 2 poin');
+            ->assertSee('26 poin terakumulasi')
+            ->assertSee('Sedang • -8 poin');
 
         $dashboard = $this->withAdminSession($admin)->get(route('admin.dashboard'));
-        $dashboard->assertOk()->assertSee('3 pelanggaran • 6 poin bulan ini');
+        $dashboard->assertOk()->assertSee('3 pelanggaran • 26 poin bulan ini');
     }
 
     public function test_pelanggaran_must_have_a_valid_severity(): void
@@ -62,6 +64,22 @@ class PelanggaranPointsTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('tingkat');
+        $this->assertDatabaseCount('pelanggarans', 0);
+    }
+
+    public function test_pelanggaran_points_must_be_a_non_negative_integer(): void
+    {
+        $admin = $this->createAdminAccount();
+        $santri = Santri::create($this->santriData());
+
+        $response = $this->withAdminSession($admin)->post(route('admin.pelanggaran.store', $santri), [
+            'tanggal' => now()->toDateString(),
+            'jenis_pelanggaran' => 'Catatan poin tidak valid',
+            'tingkat' => 'ringan',
+            'poin' => -1,
+        ]);
+
+        $response->assertSessionHasErrors('poin');
         $this->assertDatabaseCount('pelanggarans', 0);
     }
 

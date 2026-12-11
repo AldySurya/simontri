@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminSuratIzinController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KesehatanController;
 use App\Http\Controllers\PelanggaranController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UstadzController;
 use App\Http\Controllers\WaliAuthController;
 use App\Http\Controllers\WaliDashboardController;
+use App\Http\Controllers\WaliSuratIzinController;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +31,10 @@ Route::prefix('wali')->name('wali.')->group(function () {
 
     Route::middleware('wali.auth')->group(function () {
         Route::get('/dashboard', [WaliDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/surat-izin', [WaliSuratIzinController::class, 'index'])->name('surat-izin.index');
+        Route::get('/surat-izin/create', [WaliSuratIzinController::class, 'create'])->name('surat-izin.create');
+        Route::post('/surat-izin', [WaliSuratIzinController::class, 'store'])->name('surat-izin.store');
+        Route::get('/surat-izin/{suratIzin}/cetak', [WaliSuratIzinController::class, 'print'])->name('surat-izin.print');
     });
 });
 
@@ -41,6 +47,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('admin.auth')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/kesehatan', [KesehatanController::class, 'index'])->name('kesehatan.index');
+
+        Route::middleware('admin.role')->group(function () {
+            Route::get('/surat-izin', [AdminSuratIzinController::class, 'index'])->name('surat-izin.index');
+            Route::get('/surat-izin/{suratIzin}', [AdminSuratIzinController::class, 'show'])->name('surat-izin.show');
+            Route::get('/surat-izin/{suratIzin}/cetak', [AdminSuratIzinController::class, 'print'])->name('surat-izin.print');
+            Route::post('/surat-izin/{suratIzin}/setujui', [AdminSuratIzinController::class, 'approve'])->name('surat-izin.approve');
+            Route::post('/surat-izin/{suratIzin}/tolak', [AdminSuratIzinController::class, 'reject'])->name('surat-izin.reject');
+            Route::post('/surat-izin/{suratIzin}/selesai', [AdminSuratIzinController::class, 'markReturned'])->name('surat-izin.returned');
+        });
 
         Route::middleware('records.manage')->group(function () {
             Route::resource('santri', SantriController::class)->except(['index', 'show']);

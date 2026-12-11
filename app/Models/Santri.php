@@ -2,12 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\SantriFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Santri extends Model
 {
+    /** @use HasFactory<SantriFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'nis', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'alamat',
         'nama_orangtua', 'no_hp_orangtua', 'pekerjaan_orangtua',
@@ -36,6 +41,11 @@ class Santri extends Model
     public function kesehatans(): HasMany
     {
         return $this->hasMany(Kesehatan::class)->orderByDesc('tanggal_lapor')->orderByDesc('id');
+    }
+
+    public function suratIzins(): HasMany
+    {
+        return $this->hasMany(SuratIzin::class)->latest();
     }
 
     public function kesehatanTerakhir(): HasOne

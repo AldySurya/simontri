@@ -6,6 +6,7 @@ use App\Models\Kesehatan;
 use App\Models\Pelanggaran;
 use App\Models\Santri;
 use App\Models\Setoran;
+use App\Models\SuratIzin;
 use Illuminate\Contracts\View\View;
 
 class DashboardController extends Controller
@@ -22,12 +23,14 @@ class DashboardController extends Controller
         $sakitHariIni = (clone $santriPerluPerhatian)->count();
 
         $pelanggaranBulanIni = Pelanggaran::whereMonth('tanggal', now()->month)
-            ->whereYear('tanggal', now()->year)->get(['tingkat']);
+            ->whereYear('tanggal', now()->year)->get(['tingkat', 'poin']);
         $jumlahPelanggaranBulanIni = $pelanggaranBulanIni->count();
         $poinPelanggaranBulanIni = $pelanggaranBulanIni->sum('poin');
 
         $setoranBulanIni = Setoran::whereMonth('tanggal', now()->month)
             ->whereYear('tanggal', now()->year)->count();
+
+        $jumlahSuratIzinMenunggu = SuratIzin::where('status', 'menunggu')->count();
 
         $topHafalan = Santri::where('status', 'aktif')->orderByDesc('total_juz')->limit(5)->get();
 
@@ -50,7 +53,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', compact(
             'totalSantri', 'totalPutra', 'totalPutri', 'rataJuz',
             'sakitHariIni', 'jumlahPelanggaranBulanIni', 'poinPelanggaranBulanIni', 'setoranBulanIni',
-            'topHafalan', 'grafik', 'santriSakit'
+            'topHafalan', 'grafik', 'santriSakit', 'jumlahSuratIzinMenunggu'
         ));
     }
 }

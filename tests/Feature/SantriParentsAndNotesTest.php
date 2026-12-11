@@ -137,6 +137,8 @@ class SantriParentsAndNotesTest extends TestCase
             ->assertSee('Catat Setoran Hafalan')
             ->assertSee('Catat Prestasi')
             ->assertSee('Catat Pelanggaran')
+            ->assertSee('name="poin"', false)
+            ->assertSee('value="internasional"', false)
             ->assertSee('Catat Kesehatan');
     }
 

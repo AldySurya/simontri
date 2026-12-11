@@ -28,21 +28,26 @@
 </a>
 <div class="flex items-center gap-1.5 text-sm ml-auto">
 <a href="{{ route('home') }}" class="nav-top hidden sm:inline-block {{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
+@if(session()->has('wali_santri_id'))
+<a href="{{ route('wali.dashboard') }}" class="px-3.5 sm:px-4 py-2.5 min-h-[2.75rem] inline-flex items-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold backdrop-blur {{ request()->routeIs('wali.dashboard') ? 'ring-2 ring-amber-300' : '' }}">Dashboard</a>
+<a href="{{ route('wali.surat-izin.index') }}" class="px-3.5 sm:px-4 py-2.5 min-h-[2.75rem] inline-flex items-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold backdrop-blur {{ request()->routeIs('wali.surat-izin.*') ? 'ring-2 ring-amber-300' : '' }}">Surat Izin</a>
+@else
 <a href="{{ route('wali.login') }}" class="px-3.5 sm:px-4 py-2.5 min-h-[2.75rem] inline-flex items-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold backdrop-blur">Cek Santri</a>
+@endif
 <a href="{{ route('admin.login') }}" class="px-3.5 sm:px-4 py-2.5 min-h-[2.75rem] inline-flex items-center rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold">Login Ustadz</a>
 </div>
 </nav>
 </div>
 <main class="max-w-6xl mx-auto px-4 sm:px-4 -mt-2 py-6 sm:py-8">
-@if(session('success'))<div class="card js-toast !border-emerald-200 bg-emerald-50 text-emerald-900 px-4 py-3 mb-4 text-sm font-medium">✅ {{ session('success') }}</div>@endif
-@if(session('error'))<div class="card js-toast !border-red-200 bg-red-50 text-red-800 px-4 py-3 mb-4 text-sm font-medium">⚠️ {{ session('error') }}</div>@endif
+@if(session('success'))<div class="card js-toast !border-emerald-200 bg-emerald-50 text-emerald-900 px-4 py-3 mb-4 text-sm font-medium"><x-icon name="circle-check" class="mr-2 inline-block h-5 w-5 align-[-0.15em]" />{{ session('success') }}</div>@endif
+@if(session('error'))<div class="card js-toast !border-red-200 bg-red-50 text-red-800 px-4 py-3 mb-4 text-sm font-medium"><x-icon name="circle-alert" class="mr-2 inline-block h-5 w-5 align-[-0.15em]" />{{ session('error') }}</div>@endif
 @yield('content')
 </main>
 <footer class="max-w-6xl mx-auto px-4 text-center">
-<div class="gold-divider text-xs font-bold mb-2"><span>✦ Barakallahu fiikum ✦</span></div>
+<div class="gold-divider text-xs font-bold mb-2"><span>Barakallahu fiikum</span></div>
 <p class="text-xs text-slate-400">SIMONTRI • {{ \App\Models\Setting::current()->nama_pesantren }} • {{ date('Y') }} • Assalamu'alaikum, semoga Allah mudahkan urusan pondok</p>
 </footer>
-<button id="toTop" aria-label="Kembali ke atas">↑</button>
+<button id="toTop" aria-label="Kembali ke atas"><x-icon name="arrow-up" class="h-5 w-5" /></button>
 <script src="{{ asset('js/simontri.js') }}" defer></script>
 </body>
 </html>

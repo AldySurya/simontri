@@ -31,11 +31,14 @@ class CatatanUpdateTest extends TestCase
             'tanggal' => '2026-06-19',
             'kategori' => 'tahfidz',
             'judul' => 'Juara Tahfidz',
+            'tingkat' => 'kelas',
+            'poin' => 3,
         ]);
         $pelanggaran = $santri->pelanggarans()->create([
             'tanggal' => '2026-06-18',
             'jenis_pelanggaran' => 'Terlambat kembali',
             'tingkat' => 'ringan',
+            'poin' => 1,
         ]);
         $kesehatan = $santri->kesehatans()->create([
             'tanggal_lapor' => '2026-06-17',
@@ -50,16 +53,22 @@ class CatatanUpdateTest extends TestCase
             ->assertSee(route('admin.prestasi.edit', $prestasi))
             ->assertSee(route('admin.pelanggaran.edit', $pelanggaran))
             ->assertSee(route('admin.kesehatan.recover', $kesehatan))
-            ->assertSee('✅ Sudah sembuh');
+            ->assertSee('Sudah sembuh');
 
         $setoranEdit = $this->withAdminSession($admin)->get(route('admin.setoran.edit', $setoran));
         $setoranEdit->assertOk()->assertSee('value="Al-Baqarah"', false);
 
         $prestasiEdit = $this->withAdminSession($admin)->get(route('admin.prestasi.edit', $prestasi));
-        $prestasiEdit->assertOk()->assertSee('value="Juara Tahfidz"', false);
+        $prestasiEdit->assertOk()
+            ->assertSee('value="Juara Tahfidz"', false)
+            ->assertSee('name="poin"', false)
+            ->assertSee('value="3"', false);
 
         $pelanggaranEdit = $this->withAdminSession($admin)->get(route('admin.pelanggaran.edit', $pelanggaran));
-        $pelanggaranEdit->assertOk()->assertSee('value="Terlambat kembali"', false);
+        $pelanggaranEdit->assertOk()
+            ->assertSee('value="Terlambat kembali"', false)
+            ->assertSee('name="poin"', false)
+            ->assertSee('value="1"', false);
 
         $this->withAdminSession($admin)->put(route('admin.setoran.update', $setoran), [
             'tanggal' => '2026-06-21',
@@ -86,19 +95,23 @@ class CatatanUpdateTest extends TestCase
             'kategori' => 'akademik',
             'judul' => 'Juara Olimpiade',
             'deskripsi' => 'Juara tingkat kabupaten',
-            'tingkat' => 'Kabupaten',
+            'tingkat' => 'kota',
+            'poin' => 17,
         ])->assertRedirect(route('admin.santri.show', ['santri' => $santri, 'tab' => 'prestasi']));
 
         $this->assertDatabaseHas('prestasis', [
             'id' => $prestasi->id,
             'judul' => 'Juara Olimpiade',
             'kategori' => 'akademik',
+            'tingkat' => 'kota',
+            'poin' => 17,
         ]);
 
         $this->withAdminSession($admin)->put(route('admin.pelanggaran.update', $pelanggaran), [
             'tanggal' => '2026-06-21',
             'jenis_pelanggaran' => 'Tidak mengikuti kegiatan',
             'tingkat' => 'berat',
+            'poin' => 23,
             'keterangan' => 'Tidak hadir tanpa izin',
             'tindak_lanjut' => 'Pembinaan',
             'dilaporkan_oleh' => 'Ustadz Ali',
@@ -108,6 +121,7 @@ class CatatanUpdateTest extends TestCase
             'id' => $pelanggaran->id,
             'jenis_pelanggaran' => 'Tidak mengikuti kegiatan',
             'tingkat' => 'berat',
+            'poin' => 23,
         ]);
 
     }
@@ -223,7 +237,7 @@ class CatatanUpdateTest extends TestCase
         $waliResponse = $this->withSession(['wali_santri_id' => $santri->id])->get(route('wali.dashboard'));
 
         $waliResponse->assertOk()
-            ->assertSee('Sehat ✅')
+            ->assertSee('Sehat')
             ->assertSee('Sudah sembuh')
             ->assertSee('Ananda sudah sembuh dari catatan kesehatan ini.')
             ->assertSee('Demam')

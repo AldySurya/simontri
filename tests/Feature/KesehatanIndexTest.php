@@ -92,7 +92,7 @@ class KesehatanIndexTest extends TestCase
             ->assertSee(route('admin.kesehatan.index'))
             ->assertSee('Perlu Perhatian')
             ->assertSee('Santri Sakit Terbaru')
-            ->assertSee('Lihat daftar →')
+            ->assertSee('Lihat daftar')
             ->assertSee('Santri Sakit');
 
         $healthList = $this->withAdminSession($admin)->get(route('admin.kesehatan.index'));

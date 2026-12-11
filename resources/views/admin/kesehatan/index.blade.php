@@ -4,11 +4,11 @@
 <div class="space-y-4">
     <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-            <p class="text-xs font-bold uppercase tracking-widest text-red-600">💊 Pemantauan kesehatan</p>
+            <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-red-600"><x-icon name="heart-pulse" class="h-4 w-4" />Pemantauan kesehatan</p>
             <h2 class="mt-1 text-2xl font-extrabold text-emerald-950">Santri yang Sedang Sakit</h2>
             <p class="text-sm text-slate-500">Daftar kondisi kesehatan terbaru yang masih perlu perhatian.</p>
         </div>
-        <a href="{{ route('admin.dashboard') }}" class="btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">← Kembali ke Dashboard</a>
+        <a href="{{ route('admin.dashboard') }}" class="btn inline-flex items-center gap-1.5 border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"><x-icon name="arrow-left" class="h-4 w-4" />Kembali ke Dashboard</a>
     </div>
 
     <div class="card p-4 text-sm text-slate-600">
@@ -43,7 +43,7 @@
                         <form action="{{ route('admin.kesehatan.recover', $kesehatan) }}" method="POST">
                             @csrf
                             @method('PATCH')
-                            <button class="btn border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50">✅ Sudah sembuh</button>
+                            <button class="btn inline-flex items-center gap-1.5 border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50"><x-icon name="circle-check" class="h-4 w-4" />Sudah sembuh</button>
                         </form>
                     @endif
                 </div>
@@ -51,7 +51,7 @@
         </article>
     @empty
         <div class="card border border-emerald-200 bg-emerald-50/60 p-8 text-center">
-            <div class="text-4xl">🤲</div>
+            <x-icon name="circle-check" class="mx-auto h-10 w-10 text-emerald-600" />
             <h3 class="mt-2 font-extrabold text-emerald-900">Tidak ada santri yang sedang sakit</h3>
             <p class="mt-1 text-sm text-emerald-800">Alhamdulillah, semua kondisi kesehatan terbaru dalam keadaan baik.</p>
         </div>

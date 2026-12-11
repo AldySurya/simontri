@@ -7,6 +7,7 @@ use App\Models\Santri;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PrestasiController extends Controller
 {
@@ -17,7 +18,8 @@ class PrestasiController extends Controller
             'kategori' => 'required|in:tahfidz,akademik,ekstrakurikuler,lomba',
             'judul' => 'required|string|max:150',
             'deskripsi' => 'nullable|string',
-            'tingkat' => 'nullable|string|max:50',
+            'tingkat' => ['required', Rule::in(array_keys(Prestasi::TINGKAT_OPTIONS))],
+            'poin' => 'required|integer|min:0',
         ]);
 
         $santri->prestasis()->create($data);
@@ -32,17 +34,25 @@ class PrestasiController extends Controller
             'catatan' => $prestasi,
             'jenis' => 'prestasi',
             'jenisLabel' => 'Prestasi',
+            'tingkatOptions' => Prestasi::TINGKAT_OPTIONS,
         ]);
     }
 
     public function update(Request $request, Prestasi $prestasi): RedirectResponse
     {
+        $tingkatYangDiizinkan = array_keys(Prestasi::TINGKAT_OPTIONS);
+
+        if ($prestasi->tingkat !== null) {
+            $tingkatYangDiizinkan[] = $prestasi->tingkat;
+        }
+
         $data = $request->validate([
             'tanggal' => 'required|date',
             'kategori' => 'required|in:tahfidz,akademik,ekstrakurikuler,lomba',
             'judul' => 'required|string|max:150',
             'deskripsi' => 'nullable|string',
-            'tingkat' => 'nullable|string|max:50',
+            'tingkat' => ['required', Rule::in($tingkatYangDiizinkan)],
+            'poin' => 'required|integer|min:0',
         ]);
 
         $prestasi->update($data);

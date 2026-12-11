@@ -44,7 +44,13 @@ class SantriController extends Controller
 
     public function show(Santri $santri)
     {
-        $santri->load(['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir']);
+        $relations = ['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir'];
+
+        if (in_array(session('admin_role'), ['admin', 'super_admin'], true)) {
+            $relations[] = 'suratIzins';
+        }
+
+        $santri->load($relations);
 
         return view('admin.santri.show', compact('santri'));
     }

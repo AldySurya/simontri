@@ -2,7 +2,7 @@
 @section('title', 'Tambah/Edit Catatan Santri')
 @section('content')
 <div x-data="{ jenis: 'setoran' }" class="space-y-4">
-    <a href="{{ route('admin.santri.show', $santri) }}" class="text-sm font-semibold text-slate-500 hover:text-emerald-700">← Kembali ke Detail Santri</a>
+    <a href="{{ route('admin.santri.show', $santri) }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-emerald-700"><x-icon name="arrow-left" class="h-4 w-4" />Kembali ke Detail Santri</a>
 
     <section class="card overflow-hidden">
         <div class="bg-gradient-to-br from-emerald-800 to-teal-700 p-5 text-white md:p-6">
@@ -13,10 +13,10 @@
 
         <div class="p-4 md:p-6">
             <div class="flex flex-wrap gap-2 rounded-2xl bg-slate-100 p-2" role="tablist" aria-label="Jenis catatan">
-                <button type="button" @click="jenis='setoran'" :aria-selected="jenis==='setoran'" :class="jenis==='setoran' ? 'bg-emerald-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-emerald-50'" class="btn whitespace-nowrap" role="tab">📖 Setoran</button>
-                <button type="button" @click="jenis='prestasi'" :aria-selected="jenis==='prestasi'" :class="jenis==='prestasi' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-amber-50'" class="btn whitespace-nowrap" role="tab">🏆 Prestasi</button>
-                <button type="button" @click="jenis='pelanggaran'" :aria-selected="jenis==='pelanggaran'" :class="jenis==='pelanggaran' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-rose-50'" class="btn whitespace-nowrap" role="tab">⚠️ Pelanggaran</button>
-                <button type="button" @click="jenis='kesehatan'" :aria-selected="jenis==='kesehatan'" :class="jenis==='kesehatan' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-sky-50'" class="btn whitespace-nowrap" role="tab">💊 Kesehatan</button>
+                <button type="button" @click="jenis='setoran'" :aria-selected="jenis==='setoran'" :class="jenis==='setoran' ? 'bg-emerald-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-emerald-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="book-open" class="h-4 w-4" />Setoran</button>
+                <button type="button" @click="jenis='prestasi'" :aria-selected="jenis==='prestasi'" :class="jenis==='prestasi' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-amber-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="trophy" class="h-4 w-4" />Prestasi</button>
+                <button type="button" @click="jenis='pelanggaran'" :aria-selected="jenis==='pelanggaran'" :class="jenis==='pelanggaran' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-rose-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="circle-alert" class="h-4 w-4" />Pelanggaran</button>
+                <button type="button" @click="jenis='kesehatan'" :aria-selected="jenis==='kesehatan'" :class="jenis==='kesehatan' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-sky-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="heart-pulse" class="h-4 w-4" />Kesehatan</button>
             </div>
 
             <div class="mt-5">
@@ -47,7 +47,8 @@
                     <form action="{{ route('admin.prestasi.store', $santri) }}" method="POST" class="grid gap-3 rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:grid-cols-2 lg:grid-cols-3">@csrf
                         <label class="text-xs font-bold text-slate-600">Tanggal<input type="date" name="tanggal" value="{{ old('tanggal', now()->toDateString()) }}" required class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Kategori<select name="kategori" class="input mt-1"><option value="tahfidz" @selected(old('kategori') === 'tahfidz')>Tahfidz</option><option value="akademik" @selected(old('kategori') === 'akademik')>Akademik</option><option value="ekstrakurikuler" @selected(old('kategori') === 'ekstrakurikuler')>Ekstrakurikuler</option><option value="lomba" @selected(old('kategori') === 'lomba')>Lomba</option><option value="hadist" @selected(old('kategori') === 'hadist')>Hadist</option></select></label>
-                        <label class="text-xs font-bold text-slate-600">Tingkat<input name="tingkat" value="{{ old('tingkat') }}" placeholder="Contoh: Kabupaten" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Tingkat<select name="tingkat" required class="input mt-1"><option value="">Pilih tingkat prestasi</option>@foreach(\App\Models\Prestasi::TINGKAT_OPTIONS as $value => $label)<option value="{{ $value }}" @selected(old('tingkat') === $value)>{{ $label }}</option>@endforeach</select></label>
+                        <label class="text-xs font-bold text-slate-600">Poin prestasi<input type="number" name="poin" min="0" step="1" value="{{ old('poin', 0) }}" required placeholder="Masukkan poin" class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600 sm:col-span-2">Judul<input name="judul" value="{{ old('judul') }}" required placeholder="Judul pencapaian" class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Deskripsi<input name="deskripsi" value="{{ old('deskripsi') }}" placeholder="Deskripsi (opsional)" class="input mt-1"></label>
                         <button class="btn justify-center bg-amber-500 text-white hover:bg-amber-400 sm:col-span-2 lg:col-span-3">Simpan Prestasi</button>
@@ -62,7 +63,8 @@
                     <form action="{{ route('admin.pelanggaran.store', $santri) }}" method="POST" class="grid gap-3 rounded-2xl border border-rose-200 bg-rose-50/60 p-4 sm:grid-cols-2">@csrf
                         <label class="text-xs font-bold text-slate-600">Tanggal<input type="date" name="tanggal" value="{{ old('tanggal', now()->toDateString()) }}" required class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Jenis pelanggaran<input name="jenis_pelanggaran" value="{{ old('jenis_pelanggaran') }}" required placeholder="Jenis pelanggaran" class="input mt-1"></label>
-                        <label class="text-xs font-bold text-slate-600">Tingkat<select name="tingkat" required class="input mt-1"><option value="">Pilih tingkat pelanggaran</option><option value="ringan" @selected(old('tingkat') === 'ringan')>Ringan — 1 poin</option><option value="sedang" @selected(old('tingkat') === 'sedang')>Sedang — 2 poin</option><option value="berat" @selected(old('tingkat') === 'berat')>Berat — 3 poin</option></select></label>
+                        <label class="text-xs font-bold text-slate-600">Tingkat<select name="tingkat" required class="input mt-1"><option value="">Pilih tingkat pelanggaran</option><option value="ringan" @selected(old('tingkat') === 'ringan')>Ringan</option><option value="sedang" @selected(old('tingkat') === 'sedang')>Sedang</option><option value="berat" @selected(old('tingkat') === 'berat')>Berat</option></select></label>
+                        <label class="text-xs font-bold text-slate-600">Poin pengurangan<input type="number" name="poin" min="0" step="1" value="{{ old('poin', 0) }}" required placeholder="Masukkan poin" class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Dilaporkan oleh<input name="dilaporkan_oleh" value="{{ old('dilaporkan_oleh', session('admin_nama')) }}" placeholder="Nama pelapor" class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Keterangan<input name="keterangan" value="{{ old('keterangan') }}" placeholder="Keterangan tambahan" class="input mt-1"></label>
                         <label class="text-xs font-bold text-slate-600">Tindak lanjut<input name="tindak_lanjut" value="{{ old('tindak_lanjut') }}" placeholder="Tindak lanjut" class="input mt-1"></label>
