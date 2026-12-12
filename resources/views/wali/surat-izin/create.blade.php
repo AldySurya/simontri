@@ -36,12 +36,10 @@
                 <label class="block text-sm font-bold text-slate-700 sm:col-span-2">Alasan izin
                     <select name="alasan" required class="input mt-1">
                         <option value="">Pilih alasan</option>
-                        <option value="Pulang ke rumah orang tua" @selected(old('alasan') === 'Pulang ke rumah orang tua')>Pulang ke rumah orang tua</option>
-                        <option value="Acara keluarga / pernikahan" @selected(old('alasan') === 'Acara keluarga / pernikahan')>Acara keluarga / pernikahan</option>
-                        <option value="Kunjungan kerabat / sanak saudara" @selected(old('alasan') === 'Kunjungan kerabat / sanak saudara')>Kunjungan kerabat / sanak saudara</option>
-                        <option value="Kegiatan pendidikan / sekolah" @selected(old('alasan') === 'Kegiatan pendidikan / sekolah')>Kegiatan pendidikan / sekolah</option>
-                        <option value="Lainnya" @selected(old('alasan') === 'Lainnya')>Lainnya</option>
-                    </select> 
+                        <option value="Ortu meninggal" @selected(old('alasan') === 'Ortu meninggal')>Ortu meninggal</option>
+                        <option value="Nikah keluarga kandung" @selected(old('alasan') === 'Nikah keluarga kandung')>Nikah keluarga kandung</option>
+                        <option value="Sakit perlu Rawat di RS" @selected(old('alasan') === 'Sakit perlu Rawat di RS')>Sakit perlu Rawat di RS</option>
+                    </select>
                 </label>
                 <label class="block text-sm font-bold text-slate-700">Nama penjemput <span class="font-medium text-slate-400">(opsional)</span>
                     <input name="nama_penjemput" value="{{ old('nama_penjemput') }}" maxlength="100" class="input mt-1" autocomplete="off">

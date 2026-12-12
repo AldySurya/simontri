@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminSuratIzinController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HafalanController;
 use App\Http\Controllers\KesehatanController;
 use App\Http\Controllers\PelanggaranController;
 use App\Http\Controllers\PrestasiController;
@@ -79,6 +80,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/santri/{santri}/kesehatan', [KesehatanController::class, 'store'])->name('kesehatan.store');
             Route::patch('/kesehatan/{kesehatan}/sembuh', [KesehatanController::class, 'markRecovered'])->name('kesehatan.recover');
             Route::delete('/kesehatan/{kesehatan}', [KesehatanController::class, 'destroy'])->name('kesehatan.destroy');
+
+            Route::post('/santri/{santri}/hafalan', [HafalanController::class, 'store'])->name('hafalan.store');
+            Route::get('/hafalan/{hafalan}/edit', [HafalanController::class, 'edit'])->name('hafalan.edit');
+            Route::put('/hafalan/{hafalan}', [HafalanController::class, 'update'])->name('hafalan.update');
+            Route::delete('/hafalan/{hafalan}', [HafalanController::class, 'destroy'])->name('hafalan.destroy');
 
         });
 

@@ -14,6 +14,8 @@
         <div class="p-4 md:p-6">
             <div class="flex flex-wrap gap-2 rounded-2xl bg-slate-100 p-2" role="tablist" aria-label="Jenis catatan">
                 <button type="button" @click="jenis='setoran'" :aria-selected="jenis==='setoran'" :class="jenis==='setoran' ? 'bg-emerald-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-emerald-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="book-open" class="h-4 w-4" />Setoran</button>
+                <button type="button" @click="jenis='hifzil_kutub'" :aria-selected="jenis==='hifzil_kutub'" :class="jenis==='hifzil_kutub' ? 'bg-teal-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-teal-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="library" class="h-4 w-4" />Hifzil Kutub</button>
+                <button type="button" @click="jenis='tahfidz_quran'" :aria-selected="jenis==='tahfidz_quran'" :class="jenis==='tahfidz_quran' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-indigo-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="book-marked" class="h-4 w-4" />Tahfidz Quran</button>
                 <button type="button" @click="jenis='prestasi'" :aria-selected="jenis==='prestasi'" :class="jenis==='prestasi' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-amber-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="trophy" class="h-4 w-4" />Prestasi</button>
                 <button type="button" @click="jenis='pelanggaran'" :aria-selected="jenis==='pelanggaran'" :class="jenis==='pelanggaran' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-rose-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="circle-alert" class="h-4 w-4" />Pelanggaran</button>
                 <button type="button" @click="jenis='kesehatan'" :aria-selected="jenis==='kesehatan'" :class="jenis==='kesehatan' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white text-slate-600 hover:bg-sky-50'" class="btn inline-flex items-center gap-2 whitespace-nowrap" role="tab"><x-icon name="heart-pulse" class="h-4 w-4" />Kesehatan</button>
@@ -36,6 +38,40 @@
                         <label class="text-xs font-bold text-slate-600">Status<select name="status" class="input mt-1"><option value="lancar" @selected(old('status') === 'lancar')>Lancar</option><option value="mengulang" @selected(old('status') === 'mengulang')>Mengulang</option><option value="tidak_lancar" @selected(old('status') === 'tidak_lancar')>Tidak lancar</option></select></label>
                         <label class="text-xs font-bold text-slate-600 sm:col-span-2 lg:col-span-3">Catatan<input name="catatan" value="{{ old('catatan') }}" placeholder="Catatan tambahan (opsional)" class="input mt-1"></label>
                         <button class="btn justify-center bg-emerald-700 text-white hover:bg-emerald-600">Simpan Setoran</button>
+                    </form>
+                </section>
+
+                <section x-show="jenis==='hifzil_kutub'" x-cloak role="tabpanel">
+                    <div class="mb-3">
+                        <h3 class="font-extrabold text-emerald-950">Hifzil Kutub</h3>
+                        <p class="text-sm text-slate-500">Catat hafalan kitab — per bab / per baris.</p>
+                    </div>
+                    <form action="{{ route('admin.hafalan.store', $santri) }}" method="POST" class="grid gap-3 rounded-2xl border border-teal-200 bg-teal-50/60 p-4 sm:grid-cols-2 lg:grid-cols-3">@csrf
+                        <input type="hidden" name="kategori" value="hifzil_kutub">
+                        <label class="text-xs font-bold text-slate-600">Tanggal<input type="date" name="tanggal" value="{{ old('tanggal', now()->toDateString()) }}" required class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Nama kitab<input name="nama_kitab" value="{{ old('nama_kitab') }}" required placeholder="Nama kitab (isi manual)" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Jumlah hafalan baru<input type="number" name="jumlah_hafalan_baru" min="1" value="{{ old('jumlah_hafalan_baru') }}" required placeholder="Jumlah" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Satuan<select name="satuan" required class="input mt-1"><option value="per_baris" @selected(old('satuan') === 'per_baris')>Per Baris</option><option value="per_bab" @selected(old('satuan') === 'per_bab')>Per Bab</option></select></label>
+                        <label class="text-xs font-bold text-slate-600">Penerima setoran<input name="penerima_setoran" value="{{ old('penerima_setoran', session('admin_nama')) }}" required placeholder="Nama penerima" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600 sm:col-span-2 lg:col-span-3">Keterangan hafalan baru<textarea name="keterangan_hafalan_baru" placeholder="Keterangan (opsional)" class="input mt-1">{{ old('keterangan_hafalan_baru') }}</textarea></label>
+                        <button class="btn justify-center bg-teal-700 text-white hover:bg-teal-600 sm:col-span-2 lg:col-span-3">Simpan Hifzil Kutub</button>
+                    </form>
+                </section>
+
+                <section x-show="jenis==='tahfidz_quran'" x-cloak role="tabpanel">
+                    <div class="mb-3">
+                        <h3 class="font-extrabold text-emerald-950">Tahfidz Al Quran</h3>
+                        <p class="text-sm text-slate-500">Catat hafalan Al-Quran — per bab / per baris (juz/surat).</p>
+                    </div>
+                    <form action="{{ route('admin.hafalan.store', $santri) }}" method="POST" class="grid gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 sm:grid-cols-2 lg:grid-cols-3">@csrf
+                        <input type="hidden" name="kategori" value="tahfidz_quran">
+                        <label class="text-xs font-bold text-slate-600">Tanggal<input type="date" name="tanggal" value="{{ old('tanggal', now()->toDateString()) }}" required class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Nama kitab / Surat<input name="nama_kitab" value="{{ old('nama_kitab') }}" required placeholder="Nama kitab / surat" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Jumlah hafalan baru<input type="number" name="jumlah_hafalan_baru" min="1" value="{{ old('jumlah_hafalan_baru') }}" required placeholder="Jumlah" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600">Satuan<select name="satuan" required class="input mt-1"><option value="per_baris" @selected(old('satuan') === 'per_baris')>Per Baris</option><option value="per_bab" @selected(old('satuan') === 'per_bab')>Per Bab</option></select></label>
+                        <label class="text-xs font-bold text-slate-600">Penerima setoran<input name="penerima_setoran" value="{{ old('penerima_setoran', session('admin_nama')) }}" required placeholder="Nama penerima" class="input mt-1"></label>
+                        <label class="text-xs font-bold text-slate-600 sm:col-span-2 lg:col-span-3">Keterangan hafalan baru<textarea name="keterangan_hafalan_baru" placeholder="Keterangan (opsional)" class="input mt-1">{{ old('keterangan_hafalan_baru') }}</textarea></label>
+                        <button class="btn justify-center bg-indigo-700 text-white hover:bg-indigo-600 sm:col-span-2 lg:col-span-3">Simpan Tahfidz Quran</button>
                     </form>
                 </section>
 

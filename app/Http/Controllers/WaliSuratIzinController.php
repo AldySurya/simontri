@@ -40,7 +40,7 @@ class WaliSuratIzinController extends Controller
             'waktu_keluar' => 'required|date|after_or_equal:now',
             'waktu_kembali' => 'required|date|after:waktu_keluar',
             'tujuan' => 'required|string|max:150',
-            'alasan' => 'required|string|max:2000',
+            'alasan' => 'required|in:Ortu meninggal,Nikah keluarga kandung,Sakit perlu Rawat di RS',
             'nama_penjemput' => 'nullable|string|max:100',
             'no_hp_penjemput' => 'nullable|string|max:20',
         ], [

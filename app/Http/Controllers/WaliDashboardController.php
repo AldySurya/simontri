@@ -12,7 +12,7 @@ class WaliDashboardController extends Controller
 {
     public function index(): View
     {
-        $santri = Santri::with(['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir'])
+        $santri = Santri::with(['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir', 'hafalans'])
             ->findOrFail(session('wali_santri_id'));
 
         $kesehatanTerakhir = $santri->kesehatanTerakhir;

@@ -333,7 +333,7 @@ class SuratIzinTest extends TestCase
             'waktu_keluar' => '2030-01-02T10:00',
             'waktu_kembali' => '2030-01-02T17:00',
             'tujuan' => 'Kunjungan keluarga',
-            'alasan' => 'Menghadiri acara keluarga.',
+            'alasan' => 'Ortu meninggal',
             'nama_penjemput' => 'Budi Santoso',
             'no_hp_penjemput' => '081234567890',
         ], $overrides);

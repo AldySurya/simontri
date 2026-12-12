@@ -25,7 +25,7 @@ class SuratIzinFactory extends Factory
             'waktu_keluar' => now()->addDay()->setTime(8, 0),
             'waktu_kembali' => now()->addDay()->setTime(18, 0),
             'tujuan' => fake()->city(),
-            'alasan' => fake()->sentence(),
+            'alasan' => fake()->randomElement(['Ortu meninggal', 'Nikah keluarga kandung', 'Sakit perlu Rawat di RS']),
             'nama_penjemput' => fake()->name(),
             'no_hp_penjemput' => fake()->numerify('08##########'),
             'status' => 'menunggu',

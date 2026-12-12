@@ -48,6 +48,21 @@ class Santri extends Model
         return $this->hasMany(SuratIzin::class)->latest();
     }
 
+    public function hafalans(): HasMany
+    {
+        return $this->hasMany(Hafalan::class)->orderByDesc('tanggal');
+    }
+
+    public function hifzilKutubs(): HasMany
+    {
+        return $this->hasMany(Hafalan::class)->where('kategori', 'hifzil_kutub')->orderByDesc('tanggal');
+    }
+
+    public function tahfidzQurans(): HasMany
+    {
+        return $this->hasMany(Hafalan::class)->where('kategori', 'tahfidz_quran')->orderByDesc('tanggal');
+    }
+
     public function kesehatanTerakhir(): HasOne
     {
         return $this->hasOne(Kesehatan::class)->ofMany([

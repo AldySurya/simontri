@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Detail Santri')
 @section('content')
-<div x-data="{ tab: @js(in_array(request()->query('tab'), ['setoran', 'prestasi', 'pelanggaran', 'kesehatan', 'surat_izin'], true) ? request()->query('tab') : 'setoran') }">
+<div x-data="{ tab: @js(in_array(request()->query('tab'), ['setoran', 'hifzil_kutub', 'tahfidz_quran', 'prestasi', 'pelanggaran', 'kesehatan', 'surat_izin'], true) ? request()->query('tab') : 'setoran') }">
 <a href="{{ route('admin.santri.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-emerald-700"><x-icon name="arrow-left" class="h-4 w-4" />Kembali ke Cari Santri</a>
 <div class="card overflow-hidden mt-2">
 <div class="bg-gradient-to-br from-emerald-800 to-teal-700 text-white p-5 md:p-6 flex items-start gap-4 flex-wrap">
@@ -46,6 +46,8 @@
 </div>
 <div class="flex gap-1.5 p-3 bg-slate-50 border-b overflow-x-auto">
 <button @click="tab='setoran'" :class="tab==='setoran'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="book-open" class="h-4 w-4" />Setoran</button>
+<button @click="tab='hifzil_kutub'" :class="tab==='hifzil_kutub'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="library" class="h-4 w-4" />Hifzil Kutub</button>
+<button @click="tab='tahfidz_quran'" :class="tab==='tahfidz_quran'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="book-marked" class="h-4 w-4" />Tahfidz Quran</button>
 <button @click="tab='prestasi'" :class="tab==='prestasi'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="trophy" class="h-4 w-4" />Prestasi</button>
 <button @click="tab='pelanggaran'" :class="tab==='pelanggaran'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="circle-alert" class="h-4 w-4" />Pelanggaran</button>
 <button @click="tab='kesehatan'" :class="tab==='kesehatan'?'bg-emerald-700 text-white':'bg-white text-slate-600 hover:bg-slate-100'" class="btn inline-flex items-center gap-2 whitespace-nowrap"><x-icon name="heart-pulse" class="h-4 w-4" />Kesehatan</button>
@@ -69,6 +71,30 @@
 </dl>
 </article>
 @empty<p class="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Belum ada data setoran.</p>@endforelse
+</section>
+
+{{-- HIFZIL KUTUB --}}
+<section x-show="tab==='hifzil_kutub'" x-cloak class="space-y-3">
+<div class="flex flex-wrap items-start justify-between gap-2"><div><h3 class="font-extrabold text-emerald-950">Hifzil Kutub</h3><p class="text-sm text-slate-500">Hafalan kitab — per bab / per baris.</p></div>@if(session('admin_can_manage_records'))<a href="{{ route('admin.santri.notes', $santri) }}" class="btn border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100">Tambah Hifzil Kutub</a>@endif</div>
+@php $hifzilKutubs = $santri->hafalans->where('kategori', 'hifzil_kutub'); @endphp
+@forelse($hifzilKutubs as $hafalan)
+<article class="rounded-2xl border border-teal-200 bg-teal-50/60 p-4">
+<div class="flex flex-wrap items-start justify-between gap-2"><div><h4 class="font-extrabold text-emerald-950">{{ $hafalan->nama_kitab }}</h4><p class="mt-1 text-xs text-slate-500">{{ $hafalan->tanggal->format('d/m/Y') }} • {{ $hafalan->jumlah_hafalan_baru }} {{ $hafalan->satuan === 'per_bab' ? 'bab' : 'baris' }} • Penerima: {{ $hafalan->penerima_setoran }}</p></div><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-teal-800">{{ $hafalan->satuan === 'per_bab' ? 'Per Bab' : 'Per Baris' }}</span>@if(session('admin_can_manage_records'))<a href="{{ route('admin.hafalan.edit', $hafalan) }}" class="btn !px-3 !py-1.5 border border-teal-200 bg-white text-teal-800">Edit</a><form action="{{ route('admin.hafalan.destroy', $hafalan) }}" method="POST" onsubmit="return confirm('Hapus hafalan ini?')">@csrf @method('DELETE')<button class="btn !px-3 !py-1.5 bg-rose-600 text-white">Hapus</button></form>@endif</div></div>
+@if($hafalan->keterangan_hafalan_baru)<p class="mt-3 whitespace-pre-line text-sm text-slate-600">{{ $hafalan->keterangan_hafalan_baru }}</p>@endif
+</article>
+@empty<p class="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Belum ada data Hifzil Kutub.</p>@endforelse
+</section>
+
+{{-- TAHFIDZ QURAN --}}
+<section x-show="tab==='tahfidz_quran'" x-cloak class="space-y-3">
+<div class="flex flex-wrap items-start justify-between gap-2"><div><h3 class="font-extrabold text-emerald-950">Tahfidz Al Quran</h3><p class="text-sm text-slate-500">Hafalan Al-Quran — per bab / per baris.</p></div>@if(session('admin_can_manage_records'))<a href="{{ route('admin.santri.notes', $santri) }}" class="btn border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100">Tambah Tahfidz</a>@endif</div>
+@php $tahfidzQurans = $santri->hafalans->where('kategori', 'tahfidz_quran'); @endphp
+@forelse($tahfidzQurans as $hafalan)
+<article class="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4">
+<div class="flex flex-wrap items-start justify-between gap-2"><div><h4 class="font-extrabold text-emerald-950">{{ $hafalan->nama_kitab }}</h4><p class="mt-1 text-xs text-slate-500">{{ $hafalan->tanggal->format('d/m/Y') }} • {{ $hafalan->jumlah_hafalan_baru }} {{ $hafalan->satuan === 'per_bab' ? 'bab' : 'baris' }} • Penerima: {{ $hafalan->penerima_setoran }}</p></div><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-800">{{ $hafalan->satuan === 'per_bab' ? 'Per Bab' : 'Per Baris' }}</span>@if(session('admin_can_manage_records'))<a href="{{ route('admin.hafalan.edit', $hafalan) }}" class="btn !px-3 !py-1.5 border border-indigo-200 bg-white text-indigo-800">Edit</a><form action="{{ route('admin.hafalan.destroy', $hafalan) }}" method="POST" onsubmit="return confirm('Hapus hafalan ini?')">@csrf @method('DELETE')<button class="btn !px-3 !py-1.5 bg-rose-600 text-white">Hapus</button></form>@endif</div></div>
+@if($hafalan->keterangan_hafalan_baru)<p class="mt-3 whitespace-pre-line text-sm text-slate-600">{{ $hafalan->keterangan_hafalan_baru }}</p>@endif
+</article>
+@empty<p class="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-400">Belum ada data Tahfidz Al Quran.</p>@endforelse
 </section>
 
 {{-- PRESTASI --}}

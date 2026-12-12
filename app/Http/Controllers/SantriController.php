@@ -44,7 +44,7 @@ class SantriController extends Controller
 
     public function show(Santri $santri)
     {
-        $relations = ['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir'];
+        $relations = ['setorans', 'prestasis', 'pelanggarans', 'kesehatans', 'kesehatanTerakhir', 'hafalans'];
 
         if (in_array(session('admin_role'), ['admin', 'super_admin'], true)) {
             $relations[] = 'suratIzins';
